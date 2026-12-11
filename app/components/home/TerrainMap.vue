@@ -7,10 +7,12 @@
  *
  * Plain WebGL2 instead of three.js — one fullscreen triangle and a fragment
  * shader, so the home page doesn't pay for the 3D chunk. Colours come from the
- * theme tokens, so it follows the light/dark switch.
+ * theme tokens, so it follows the light/dark switch. In season the peaks
+ * above ~2900 m are capped with glittering snow.
  */
 const {t, locale} = useI18n()
 const {theme} = useTheme()
+const {festive} = useSeason()
 
 const root = ref<HTMLElement | null>(null)
 const canvas = ref<HTMLCanvasElement | null>(null)
@@ -101,6 +103,8 @@ uniform vec3 u_bg;
 uniform vec3 u_bgAlt;
 uniform vec3 u_ink;
 uniform vec3 u_accent;
+uniform float u_snow;     // 0..1 snow cover strength, 0 out of season
+uniform vec3 u_snowCol;
 
 out vec4 outColor;
 
@@ -151,6 +155,16 @@ void main() {
   // hypsometric tint: the ground gets lighter with altitude
   float alt = smoothstep(700.0, 4200.0, elev);
   vec3 col = mix(u_bg, u_bgAlt, alt * 0.9);
+
+  // seasonal snow caps: a ragged snow line around 2900 m, under the contours,
+  // with a sparse glitter that twinkles a few times a second
+  if (u_snow > 0.0) {
+    float edge = sin(uv.x * 140.0) * sin(uv.y * 110.0) * 90.0 + (hash(floor(frag / 3.0)) - 0.5) * 120.0;
+    float cap = smoothstep(2750.0, 3150.0, elev + edge);
+    col = mix(col, u_snowCol, cap * u_snow);
+    float glitter = step(0.997, hash(floor(frag / 2.0) + floor(u_time * 3.0) * 0.37)) * cap;
+    col = mix(col, vec3(1.0), glitter * 0.6);
+  }
 
   // city blocks: a fine dot grid on the flat ground of Almaty
   vec2 cell = fract(frag / 7.0) - 0.5;
@@ -293,7 +307,9 @@ function setup(surface: HTMLCanvasElement, heights: Heights) {
     bg: u('u_bg'),
     bgAlt: u('u_bgAlt'),
     ink: u('u_ink'),
-    accent: u('u_accent')
+    accent: u('u_accent'),
+    snow: u('u_snow'),
+    snowCol: u('u_snowCol')
   }
   gl.uniform1i(uniforms.height, 0)
   gl.uniform2f(uniforms.texSize, heights.width, heights.height)
@@ -363,6 +379,10 @@ function setup(surface: HTMLCanvasElement, heights: Heights) {
     gl.uniform3fv(uniforms.bgAlt, token('--c-surface-alt'))
     gl.uniform3fv(uniforms.ink, token('--c-ink'))
     gl.uniform3fv(uniforms.accent, token('--c-accent'))
+    // dark: a cool haze over the black ground; light: white above the grey highlands
+    const dark = theme.value === 'dark'
+    gl.uniform1f(uniforms.snow, festive.value ? (dark ? 0.22 : 0.85) : 0)
+    gl.uniform3fv(uniforms.snowCol, dark ? [0.82, 0.88, 1.0] : [0.99, 0.995, 1.0])
     if (!running) draw(performance.now())
   }
 
