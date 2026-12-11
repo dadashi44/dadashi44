@@ -39,6 +39,7 @@ export const useSiteSeo = (options: {
     description: options.card?.description ?? toValue(options.description),
     eyebrow: options.card?.eyebrow ?? '',
     footer: t('common.ogFooter'),
+    festive: isFestiveDate(),
     ...(options.card?.accent && {accent: options.card.accent}),
     ...(options.card?.glow && {glow: options.card.glow})
   })

@@ -1,6 +1,17 @@
 <script setup lang="ts">
 const {init} = useTheme()
-onMounted(init)
+const {festive, init: initSeason} = useSeason()
+onMounted(() => {
+  init()
+  initSeason()
+})
+
+// in season both icon links (keyed in nuxt.config) point at the hatted one,
+// so no browser falls back to the plain .ico
+const festiveIcon = {rel: 'icon', type: 'image/svg+xml', href: '/favicon-festive.svg', sizes: 'any'} as const
+useHead(() =>
+  festive.value ? {link: [{key: 'favicon-svg', ...festiveIcon}, {key: 'favicon-ico', ...festiveIcon}]} : {}
+)
 
 // sets <html lang>, og:locale and hreflang alternates for both languages
 const head = useLocaleHead()
@@ -69,10 +80,6 @@ const pageTransition = {
 
 <template>
   <div>
-    <Head>
-      <Link rel="icon" href="/favicon.ico" />
-    </Head>
-
     <ThePreloader />
     <AppCursor />
 

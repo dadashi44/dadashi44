@@ -21,7 +21,7 @@ const social = [
 </script>
 
 <template>
-  <footer class="relative overflow-hidden border-t border-line/15 bg-surface-alt pt-20">
+  <footer data-snow-ground class="relative overflow-hidden border-t border-line/15 bg-surface-alt pt-20">
     <div class="container">
       <div class="grid gap-14 pb-16 lg:grid-cols-[1.4fr_1fr]">
         <div>

@@ -1,5 +1,10 @@
+<script setup lang="ts">
+const {festive, snow} = useSeason()
+</script>
+
 <template>
   <div class="grain relative flex min-h-svh flex-col">
+    <SnowFall v-if="festive && snow" />
     <ScrollProgress />
     <TheHeader />
     <TheMenu />

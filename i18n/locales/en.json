@@ -32,6 +32,9 @@
     "light": "light",
     "switch": "Switch to {mode} theme"
   },
+  "snow": {
+    "toggle": "Snow on the site"
+  },
   "preloader": {
     "greetings": [
       "Hello",

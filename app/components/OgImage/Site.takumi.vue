@@ -11,7 +11,8 @@ const {
   eyebrow = '',
   footer = 'Dauren Abasov · Frontend developer',
   accent = '#ff6a3d',
-  glow = '#2f4bd8'
+  glow = '#2f4bd8',
+  festive = false
 } = defineProps<{
   title?: string
   description?: string
@@ -19,7 +20,19 @@ const {
   footer?: string
   accent?: string
   glow?: string
+  /** in season the logo wears the same Santa hat as on the site */
+  festive?: boolean
 }>()
+
+// the renderer skips inline <svg>, so the hat goes in as an image
+const HAT = `data:image/svg+xml;utf8,${encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 22">' +
+    '<path d="M3 17C4 9 9 3 16 3c3 0 5 2 5.5 5.5L19 9c-1.5-1-3-.5-4 1.5L13 17z" fill="#d93a2b"/>' +
+    '<path d="M16 3c3 0 5 2 5.5 5.5L19 9c-.5-2.5-1.5-4.5-3-6z" fill="#a82619"/>' +
+    '<circle cx="20.5" cy="10" r="2.6" fill="#fff"/>' +
+    '<rect x="1" y="15.5" width="14.5" height="4.5" rx="2.25" fill="#fff"/>' +
+    '</svg>'
+)}`
 
 // no line-clamp in the renderer, so long copy is trimmed here — at a word boundary
 const clip = (text: string, max: number) => {
@@ -48,11 +61,20 @@ const latinTitle = /^[\x20-\x7E—–·]+$/.test(title)
   >
     <div class="flex items-center justify-between">
       <div class="flex items-center" style="gap: 16px">
-        <div
-          class="flex items-center justify-center"
-          style="width: 48px; height: 48px; border-radius: 9999px; background: #f0f0ed; color: #080808; font-family: 'Bebas Neue'; font-size: 28px"
-        >
-          D
+        <div class="flex" style="position: relative; width: 48px; height: 48px">
+          <div
+            class="flex items-center justify-center"
+            style="width: 48px; height: 48px; border-radius: 9999px; background: #f0f0ed; color: #080808; font-family: 'Bebas Neue'; font-size: 28px"
+          >
+            D
+          </div>
+          <img
+            v-if="festive"
+            :src="HAT"
+            width="36"
+            height="33"
+            style="position: absolute; right: -14px; top: -20px; transform: rotate(10deg)"
+          />
         </div>
         <div style="font-family: 'Bebas Neue'; font-size: 28px; letter-spacing: 8px">DADASHI</div>
       </div>

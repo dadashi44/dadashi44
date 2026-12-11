@@ -32,6 +32,9 @@
     "light": "светлая",
     "switch": "Переключить тему: {mode}"
   },
+  "snow": {
+    "toggle": "Снег на сайте"
+  },
   "preloader": {
     "greetings": [
       "Салам",
