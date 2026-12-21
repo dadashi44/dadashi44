@@ -47,7 +47,7 @@
   },
   "home": {
     "seoTitle": "Dauren Abasov — Frontend Developer",
-    "seoDescription": "Dauren Abasov, a frontend developer based in Almaty. Websites, online stores, customer portals and mobile apps that are fast and easy to find in search. Esports, retail, fintech, govtech.",
+    "seoDescription": "Dauren Abasov, a frontend developer based in Almaty. Websites, online stores, customer portals and mobile apps that are fast and easy to find in search. Esports, retail, govtech.",
     "heroIntro": "I build websites, web services and mobile apps that load fast, rank in search and feel good to use. Based in Almaty, working remotely.",
     "heroStatus": "Available for work — 2026",
     "heroRolePrefix": "I'm a",
@@ -134,7 +134,7 @@
     "seoDescription": "Projects: BIGPLAY, MEGA, Tanda, Integro, Norma, M Bulak, 109, Tumar, HFT.",
     "eyebrow": "Selected projects",
     "title": "Work",
-    "subtitle": "Eight products from Kazakhstan and Kyrgyzstan: an esports platform, a marketplace, a mall network, a govtech vendor, a paint factory, a microfinance company and two mobile apps.",
+    "subtitle": "Eight products from Kazakhstan and Kyrgyzstan: an esports platform, a marketplace, a mall network, a govtech vendor, a paint factory, an emergency service and two mobile apps.",
     "metaProjects": "Projects",
     "metaYears": "Years",
     "metaRole": "Role",
@@ -171,7 +171,7 @@
   },
   "about": {
     "seoTitle": "About — Dauren Abasov",
-    "seoDescription": "Dauren Abasov, a frontend developer based in Almaty, building websites and apps since 2022: esports, retail, fintech, govtech. Experience, education and how I work.",
+    "seoDescription": "Dauren Abasov, a frontend developer based in Almaty, building websites and apps since 2022: esports, retail, govtech. Experience, education and how I work.",
     "eyebrow": "Who is behind this",
     "title": "About",
     "subtitle": "Frontend developer based in Almaty. Building websites and apps since 2022, currently at Bigplay.gg.",
