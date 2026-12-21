@@ -246,47 +246,6 @@ export const projects: Project[] = [
     palette: {from: '#5a3a12', to: '#e3a02a', ink: '#fff8ec'}
   },
   {
-    slug: 'mbulak',
-    name: 'M BULAK',
-    client: {ru: 'МКК «М Булак» · Кыргызстан', en: 'M Bulak microfinance · Kyrgyzstan'},
-    year: '2024',
-    kind: 'web',
-    role: {ru: 'Frontend-разработчик', en: 'Frontend developer'},
-    summary: {
-      ru: 'Сайт микрокредитной компании: классические займы, исламское финансирование, онлайн-оплата и программа «Надёжный клиент».',
-      en: 'The site of a microfinance company: conventional loans, Islamic financing, online repayment and a loyalty programme.'
-    },
-    description: {
-      ru: [
-        'М Булак — микрокредитная компания, работающая по лицензии Нацбанка КР с 2005 года, с сетью отделений по всему Кыргызстану.',
-        'Финансовый продукт требует предельной ясности: калькулятор займа, прозрачные условия, отделения на карте и доступность для пользователей любого возраста.'
-      ],
-      en: [
-        'M Bulak is a microfinance company licensed by the National Bank of Kyrgyzstan since 2005, with branches across the country.',
-        'A financial product demands absolute clarity: a loan calculator, transparent terms, branches on a map and accessibility for users of any age.'
-      ]
-    },
-    contribution: {
-      ru: [
-        'Калькулятор займа с расчётом графика платежей',
-        'Страницы кредитных продуктов и исламского финансирования',
-        'Карта отделений с поиском по городу и фильтрами',
-        'Удобно для всех: читаемый контраст и полное управление с клавиатуры'
-      ],
-      en: [
-        'Loan calculator with a payment schedule',
-        'Pages for credit products and Islamic financing',
-        'Branch map with city search and filters',
-        'Usable by everyone: readable contrast and full keyboard control'
-      ]
-    },
-    stack: ['React', 'Next.js', 'TypeScript', 'SCSS', 'Maps'],
-    href: 'https://mbulak.kg/ru',
-    image: '/works/mbulak.webp',
-    status: 'production',
-    palette: {from: '#13432b', to: '#3fbf7f', ink: '#effff6'}
-  },
-  {
     slug: 'almaty109',
     name: 'ALMATY 109',
     client: {ru: 'Служба спасения 109 · Алматы', en: 'Emergency service 109 · Almaty'},
